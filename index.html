@@ -1,227 +1,544 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TIGER ANALYST | Cricket Analysis</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1589179749896607');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1589179749896607&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIGER ANALYST | Cricket Analysis</title>
+  <!-- Meta Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1589179749896607');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1589179749896607&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
 
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F7F8FA;
+      --chat-bg: #EFEAE2;
+      --bubble-out: #D9FDD3;
+      --green: #25D366;
+      --green-hover: #1FC15B;
+      --green-active: #19AD50;
+      --ink: #111B21;
+      --muted: #54656F;
+      --subtle: #667781;
+      --line: #E9EDEF;
+      --line-strong: #D1D7DB;
+      --tick: #53BDEB;
+    }
 
-<style>
-:root{
-  --bg:#060606;
-  --card:#120802;
-  --orange:#ff8a1f;
-  --orange2:#ffb347;
-  --text:#fff;
-  --muted:#ffd7b5;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:'Poppins',sans-serif;
-  background:radial-gradient(circle at top,#1a0c03,#050505 60%);
-  color:var(--text);
-}
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
 
-.container{
-  max-width:520px;
-  margin:auto;
-  padding:24px 16px;
-  text-align:center;
-}
+    /* Minimal top bar matching clean messenger web aesthetic */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
 
-/* 🔥 Avatar Glow */
-.avatar-wrap{
-  width:160px;
-  height:160px;
-  margin:20px auto;
-  border-radius:50%;
-  background:conic-gradient(var(--orange),var(--orange2),var(--orange));
-  padding:6px;
-  box-shadow:0 0 40px rgba(255,138,31,.8);
-}
-.avatar{
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  overflow:hidden;
-  background:#000;
-}
-.avatar img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+    }
 
-h1{
-  margin:10px 0 6px;
-  font-size:34px;
-  font-weight:800;
-}
-.sub{
-  color:var(--muted);
-  font-weight:600;
-  font-size:15px;
-}
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
 
-/* Pills */
-.pills{
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  margin:18px 0;
-}
-.pill{
-  padding:10px 18px;
-  border-radius:30px;
-  font-weight:700;
-  font-size:14px;
-  background:rgba(255,138,31,.15);
-  border:1px solid var(--orange);
-  box-shadow:0 0 15px rgba(255,138,31,.4);
-}
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #000;
+      border: 1.5px solid var(--green);
+      flex-shrink: 0;
+    }
 
-/* Stats */
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin:20px 0;
-}
-.stat{
-  background:var(--card);
-  border-radius:14px;
-  padding:14px 8px;
-  box-shadow:0 0 20px rgba(255,138,31,.15);
-}
-.stat .big{
-  font-size:22px;
-  font-weight:800;
-  color:var(--orange);
-}
-.stat .label{
-  font-size:13px;
-  color:var(--muted);
-}
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-/* CTA Button */
-.join{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  margin:22px 0;
-  padding:16px;
-  border-radius:40px;
-  font-size:20px;
-  font-weight:800;
-  text-decoration:none;
-  color:#120802;
-  background:linear-gradient(90deg,var(--orange),var(--orange2));
-  box-shadow:0 0 35px rgba(255,138,31,.9);
-}
-.join small{
-  display:block;
-  font-size:12px;
-  color:#3a1a00;
-}
+    /* Main centered column */
+    .page {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 32px 20px 32px;
+      text-align: center;
+    }
 
-/* Feature Cards */
-.feature{
-  background:var(--card);
-  border-radius:18px;
-  padding:16px;
-  margin:14px 0;
-  text-align:left;
-  box-shadow:0 0 20px rgba(255,138,31,.15);
-}
-.feature h3{
-  margin:0 0 6px;
-  font-size:16px;
-}
-.feature p{
-  margin:0;
-  font-size:14px;
-  color:var(--muted);
-}
+    /* Profile avatar */
+    .avatar-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 20px;
+    }
 
-.footer{
-  margin-top:26px;
-  font-size:13px;
-  color:#facc15;
-}
-</style>
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--bg);
+      border: 2px solid var(--green);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .verified-badge {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2.5px solid var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .verified-badge svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .sub {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14.5px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .sub svg {
+      width: 16px;
+      height: 16px;
+      color: var(--subtle);
+      flex-shrink: 0;
+    }
+
+    /* Pills */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* Signature pill buttons */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      max-width: 296px;
+      height: 50px;
+      padding: 0 28px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background-color .15s ease, transform .12s ease;
+    }
+
+    .btn:active {
+      transform: scale(.99);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-whatsapp {
+      background: var(--green);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--green-hover);
+    }
+
+    .btn-whatsapp:active {
+      background: var(--green-active);
+    }
+
+    .btn-telegram {
+      background: var(--bg);
+    }
+
+    .btn-telegram:hover {
+      background: var(--surface);
+    }
+
+    /* Clean hairline stats row */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+      margin: 0 0 24px;
+    }
+
+    .stat {
+      padding: 0 8px;
+    }
+
+    .stat+.stat {
+      border-left: 1px solid var(--line);
+    }
+
+    .stat .big {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .stat .label {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* Chat-style feature panel */
+    .chat-panel {
+      background-color: var(--chat-bg);
+      background-image: radial-gradient(rgba(17, 27, 33, .045) 1px, transparent 1px);
+      background-size: 18px 18px;
+      border-radius: 16px;
+      padding: 18px 16px;
+      border: 1px solid rgba(17, 27, 33, .06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .bubble {
+      position: relative;
+      max-width: 94%;
+      padding: 11px 14px 9px;
+      border-radius: 10px;
+      box-shadow: 0 1px 1px rgba(11, 20, 26, .13);
+    }
+
+    .bubble-in {
+      align-self: flex-start;
+      background: var(--bg);
+      border-top-left-radius: 0;
+      margin-left: 6px;
+    }
+
+    .bubble-in::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 0;
+      height: 0;
+      border-top: 10px solid var(--bg);
+      border-left: 8px solid transparent;
+    }
+
+    .bubble-out {
+      align-self: flex-end;
+      background: var(--bubble-out);
+      border-top-right-radius: 0;
+      margin-right: 6px;
+    }
+
+    .bubble-out::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -8px;
+      width: 0;
+      height: 0;
+      border-top: 10px solid var(--bubble-out);
+      border-right: 8px solid transparent;
+    }
+
+    .bubble h3 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .bubble p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .bubble-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--subtle);
+    }
+
+    .bubble-meta svg {
+      width: 15px;
+      height: 15px;
+      color: var(--tick);
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    @media (max-width:480px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+
+      .page {
+        padding: 32px 16px 32px;
+      }
+
+      .avatar-wrap {
+        width: 108px;
+        height: 108px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      .chat-panel {
+        padding: 16px 12px;
+      }
+
+      .bubble {
+        max-width: 95%;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="container">
 
-  <!-- Avatar -->
-  <div class="avatar-wrap">
-    <div class="avatar">
-      <!-- YAHAN IMAGE / LOGO PATH CHANGE KARO -->
-      <img src="tiger.jpg" alt="Tiger">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">
+          <img src="tiger.jpg" alt="Tiger">
+        </span>
+        <span>Tiger Analyst</span>
+      </a>
     </div>
-  </div>
+  </header>
 
-  <h1>TIGER ANALYST</h1>
-  <div class="sub">👥 70k+ Active Members (Verified)</div>
+  <main class="page">
 
-  <div class="pills">
-    <div class="pill">🏆 Premium Analyst</div>
-    <div class="pill">🚀 Live Updates</div>
-  </div>
-
-  <div class="stats">
-    <div class="stat">
-      <div class="big">98K+</div>
-      <div class="label">Match Analysis</div>
+    <div class="avatar-wrap">
+      <div class="avatar">
+        <!-- YAHAN IMAGE / LOGO PATH CHANGE KARO -->
+        <img src="tiger.jpg" alt="Tiger">
+      </div>
+      <span class="verified-badge" aria-label="Verified">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#111B21" stroke-width="3" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </span>
     </div>
-    <div class="stat">
-      <div class="big">Expert</div>
-      <div class="label">Insights</div>
+
+    <h1>TIGER ANALYST</h1>
+    <div class="sub">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+      <span>70k+ Active Members (Verified)</span>
     </div>
-    <div class="stat">
-      <div class="big">4.9★</div>
-      <div class="label">User Rating</div>
+
+    <div class="pills">
+      <div class="pill">Premium Analyst</div>
+      <div class="pill"><span class="live-dot" aria-hidden="true"></span>Live Updates</div>
     </div>
-  </div>
 
-  <a class="join" href="https://t.me/Tiger_247Support" target="_blank">
-    📩 Join Us Now
-  </a>
+    <div class="actions">
+      <!-- Replace YOUR_WHATSAPP_NUMBER with your number, e.g. 919876543210 -->
+      <a class="btn btn-whatsapp" href="https://wa.me/+17165830448" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path
+            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+          </path>
+        </svg>
+        <span>Chat on WhatsApp</span>
+      </a>
 
-  <div class="feature">
-    <h3>✅ Pre-Match Cricket Analysis</h3>
-    <p>Smart &amp; research-based insights before every match.</p>
-  </div>
+      <a class="btn btn-telegram" href="https://t.me/Tiger_247Support" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        <span>Join Telegram</span>
+      </a>
+    </div>
 
-  <div class="feature">
-    <h3>🔥 Transparent &amp; Trusted</h3>
-    <p>Community-driven cricket analysis with live updates.</p>
-  </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">98K+</div>
+        <div class="label">Match Analysis</div>
+      </div>
+      <div class="stat">
+        <div class="big">Expert</div>
+        <div class="label">Insights</div>
+      </div>
+      <div class="stat">
+        <div class="big">4.9★</div>
+        <div class="label">User Rating</div>
+      </div>
+    </div>
 
-  <div class="footer">© 2026 Tiger • Cricket Analysis Platform</div>
+    <section class="chat-panel" aria-label="Highlights">
+      <div class="bubble bubble-in">
+        <h3>Pre-Match Cricket Analysis</h3>
+        <p>Smart &amp; research-based insights before every match.</p>
+        <div class="bubble-meta">
+          <span>Before every match</span>
+        </div>
+      </div>
 
-</div>
+      <div class="bubble bubble-out">
+        <h3>Transparent &amp; Trusted</h3>
+        <p>Community-driven cricket analysis with live updates.</p>
+        <div class="bubble-meta">
+          <span>Live</span>
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 9.5 5 13.5 11.5 6"></polyline>
+            <polyline points="6.5 9.5 10.5 13.5 17 6"></polyline>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">© 2026 Tiger • Cricket Analysis Platform</footer>
+
+  </main>
 </body>
+
 </html>
